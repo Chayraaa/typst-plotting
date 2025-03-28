@@ -1,7 +1,6 @@
 #import "axis.typ": *
 #import "util/classify.typ": *
 #import "util/util.typ": *
-#import calc: *
 
 // hackyish solution to split axis and content
 #let render(plot, plot_code, render_axis, helper_line) = context {
