@@ -175,7 +175,7 @@ All these images were created using the `main.typ`
   show: r => columns(2, r)
 
   // create the sample data
-  let data = ((10, "Male"), (20, "Female"), (15, "Divers"), (2, "Other")
+  let data = ((10, "Male"), (20, "Female"), (15, "Divers"), (2, "Other"))
 
   // Skip the axis step, as no axes are needed
 
