@@ -10,7 +10,7 @@
 // transforms a data list ((amount, value),..) to a list only containing values
 #let transform_data_full(data_count) = {
   
-  if not type(data_count.at(0)) == "array" {
+  if not type(data_count.at(0)) == array {
     return data_count
   }
   let new_data = ()
@@ -24,7 +24,7 @@
 
 // transforms a data list (val1, val2, ...) to a list looking like this ((amount, val1),...)
 #let transform_data_count(data_full) = {
-  if type(data_full.at(0)) == "array" {
+  if type(data_full.at(0)) == array {
     return data_full
   }
 
@@ -48,7 +48,7 @@
 
 // converts an integer or 2-long array to a width, height dictionary
 #let convert_size(size) = {
-  if type(size) == "int" { return (width: size, height: size) }
+  if type(size) == int { return (width: size, height: size) }
   if size.len() == 2 { return (width: size.at(0), height: size.at(1)) }
 }
 
@@ -74,7 +74,7 @@
 
 // range that supports float parameters
 #let float_range(min, max, step: 1) = {
-    if type(min) == "float" or type(max) == "float" or type(step) == "float" {
+    if type(min) == float or type(max) == float or type(step) == float {
       let it = ()
       it.push(min)
       if step < 0 {

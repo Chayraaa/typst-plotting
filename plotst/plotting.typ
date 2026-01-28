@@ -61,7 +61,7 @@
 // if you want to make the axes visible (only if plot is set)
 //-------
 #let prepare_plot(size, caption, plot_code, plot: (), render_axis: true) = {
-  let (width, height) = if type(size) == "array" {size} else {(size, size)}
+  let (width, height) = if type(size) == array {size} else {(size, size)}
   figure(caption: caption, supplement: "Graph", kind: "plot", {
     // Graph box
     set align(left + bottom)
@@ -147,10 +147,10 @@
     let step_size_y = calc_step_size(100%, y_axis)
       // Places the data points
     for (x,y) in plot.data {
-      if type(x) == "string" {
+      if type(x) == str {
         x = x_axis.values.position(c => c == x)
       }
-      if type(y) == "string" {
+      if type(y) == str {
         y = y_axis.values.position(c => c == y)
       }
       if stroke != none or fill != none { // DELETEME deprecation, only keep else
@@ -194,10 +194,10 @@
     let step_size_y = calc_step_size(100%, y_axis)
     // Places the data points
     let data = plot.data.map(((x,y)) => {
-      if type(x) == "string" {
+      if type(x) == str {
         x = x_axis.values.position(c => c == x)
       }
-      if type(y) == "string" {
+      if type(y) == str {
         y = y_axis.values.position(c => c == y)
       }
       ((x - x_axis.min) * step_size_x, -(y - y_axis.min) * step_size_y)
@@ -266,8 +266,8 @@
     let step_size_x = calc_step_size(100%, x_axis)
     let step_size_y = calc_step_size(100%, y_axis)
 
-    let array_stroke = type(stroke) == "array"
-    let array_fill = type(fill) == "array"
+    let array_stroke = type(stroke) == array
+    let array_fill = type(fill) == array
     // Get count of values
     let val_count = 0
     for data in plot.data {
@@ -376,7 +376,7 @@
 
   let data = plot.data
 
-  if not type(data.at(0)) == "array" {
+  if not type(data.at(0)) == array {
     let new_data = ((0, data.at(0)),)
     for value in data {
       let found = false
@@ -490,14 +490,14 @@
     let step_size_y = calc_step_size(100%, y_axis)
     // get correct data
     let data = transform_data_count(plot.data)
-    let array_stroke = type(stroke) == "array"
-    let array_fill = type(fill) == "array"
+    let array_stroke = type(stroke) == array
+    let array_fill = type(fill) == array
     // draw the bars
     if not rotated {
       for (idx, data_set) in data.enumerate() {
       let height = data_set.at(0) * step_size_y
       let x_data = data_set.at(1)
-      if type(data_set.at(1)) == "string" {
+      if type(data_set.at(1)) == str {
         x_data = x_axis.values.position(c => c == x_data)
       }
       let x_pos = x_data * step_size_x - if centered_bars {step_size_x * bar_width / 2} else {0pt}
@@ -510,7 +510,7 @@
       for (idx, data_set) in data.enumerate() {
         let width = data_set.at(0) * step_size_x
         let y_data = data_set.at(1)
-        if type(data_set.at(1)) == "string" {
+        if type(data_set.at(1)) == str {
           y_data = y_axis.values.position(c => c == y_data)
         }
         let y_pos = y_data * step_size_y + if centered_bars {step_size_y * bar_width / 2} else {0pt}
@@ -549,10 +549,10 @@
   let y_axis = plot.axes.at(1)
   let plot_code() = {
     let data = plot.data.map(((x,y)) => {
-      if type(x) == "string" {
+      if type(x) == str {
         x = x_axis.values.position(c => c == x)
       }
-      if type(y) == "string" {
+      if type(y) == str {
         y = y_axis.values.position(c => c == y)
       }
       (x,y)
@@ -643,10 +643,10 @@
     data = if pre_calculated {plot.data} else {data}
     
     // let data = transform_data_count(plot.data)
-    let array_stroke = type(stroke) == "array"
-    let array_fill = type(fill) == "array"
+    let array_stroke = type(stroke) == array
+    let array_fill = type(fill) == array
     // draw the boxes
-    data = if type(data.at(0)) == "array" {
+    data = if type(data.at(0)) == array {
       data
     } else {
       (data,)
@@ -654,7 +654,7 @@
     for (idx, data_set) in data.enumerate() {
       let q(i) = (data_set.at(i) - y_axis.min) * step_size_y
       let x_data = data_set.at(5, default: idx + 1)
-      if type(x_data) == "string" {
+      if type(x_data) == str {
         x_data = x_axis.values.position(c => c == x_data)
       }
       let box_width = step_size_x * box_width

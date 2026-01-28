@@ -89,9 +89,9 @@
 
 #let format(axis, value) = {
   let fmt = axis.value_formatter
-  if type(fmt) == "string" {
+  if type(fmt) == str {
     return strfmt(fmt, value)
-  } else if type(fmt) == "function" {
+  } else if type(fmt) == function {
     return fmt(value)
   } 
 }
